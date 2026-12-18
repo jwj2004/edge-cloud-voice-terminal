@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>端云协同多模态智能语音终端</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="glow"></div>
+  <header class="top">
+    <div class="brand">
+      <div class="mark"></div>
+      <div>
+        <div class="name">EdgeMind Terminal</div>
+        <div class="sub">端云协同多模态智能语音终端</div>
+      </div>
+    </div>
+    <div class="health" id="health">连接中…</div>
+  </header>
+
+  <main class="layout">
+    <section class="card device-card">
+      <h2>终端设备</h2>
+      <label>Device ID <input id="deviceId" value="desk-01" /></label>
+      <div class="gauges">
+        <div class="gauge" id="lampGauge">
+          <span class="dot"></span>
+          <div>
+            <strong>台灯</strong>
+            <em id="lampState">关</em>
+          </div>
+        </div>
+        <div class="gauge" id="acGauge">
+          <span class="dot"></span>
+          <div>
+            <strong>空调</strong>
+            <em id="acState">关</em>
+          </div>
+        </div>
+      </div>
+      <div class="quick">
+        <button data-cmd="开灯">开灯</button>
+        <button data-cmd="关灯">关灯</button>
+        <button data-cmd="开空调">开空调</button>
+        <button data-cmd="关空调">关空调</button>
+        <button data-cmd="深圳天气怎么样">天气</button>
+        <button data-cmd="查看设备状态">状态</button>
+      </div>
+      <button class="ghost" id="refreshDevice">刷新影子状态</button>
+    </section>
+
+    <section class="card chat-card">
+      <h2>语音 / 文本对话</h2>
+      <div class="log" id="log"></div>
+      <form id="chatForm" class="row">
+        <input id="text" placeholder="例如：帮我打开办公区台灯" autocomplete="off" />
+        <button type="submit">发送</button>
+      </form>
+      <div class="row audio-row">
+        <input id="audioFile" type="file" accept="audio/*" />
+        <button type="button" id="asrBtn" class="ghost">上传音频 ASR</button>
+      </div>
+    </section>
+
+    <section class="card vision-card">
+      <h2>视觉问答 · IoT 联动</h2>
+      <label class="drop" id="drop">
+        <input id="imageFile" type="file" accept="image/*" hidden />
+        <span id="dropText">点击或拖拽图片</span>
+      </label>
+      <img id="preview" alt="预览" hidden />
+      <input id="question" value="桌上有什么？如果需要请帮我开灯" />
+      <button id="visionBtn">视觉问答</button>
+      <pre class="msg" id="visionMsg"></pre>
+    </section>
+
+    <section class="card tts-card">
+      <h2>流式 TTS 预览</h2>
+      <input id="ttsText" value="设备已打开，欢迎使用端云协同终端。" />
+      <button id="ttsBtn">分段推流</button>
+      <pre class="msg" id="ttsMsg"></pre>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

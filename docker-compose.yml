@@ -1,0 +1,18 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports:
+      - "1883:1883"
+    profiles: ["mqtt"]
+
+  cloud:
+    build: .
+    ports:
+      - "8200:8200"
+    environment:
+      - MQTT_BROKER=
+      - APP_PORT=8200
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
+    restart: unless-stopped
